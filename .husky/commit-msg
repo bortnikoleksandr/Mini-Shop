@@ -1,0 +1,5 @@
+pattern='^(feat|fix|refactor|chore|docs)(\([a-z0-9-]+\))?: .+'
+if ! grep -Eq "$pattern" "$1"; then
+  echo "Коміт має відповідати Conventional Commits: feat, fix, refactor, chore, docs"
+  exit 1
+fi
