@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { MAX_CART_QUANTITY } from '@/shared/config'
+import { MAX_CART_QUANTITY } from './constants'
 import type { CartItem, CartProductInput } from './types'
 
 export const useCartStore = defineStore(
