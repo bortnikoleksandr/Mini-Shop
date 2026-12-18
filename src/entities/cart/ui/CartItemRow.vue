@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { MAX_CART_QUANTITY } from '@/shared/config'
 import { formatPrice } from '@/shared/lib'
 import { BaseButton, BaseQuantity } from '@/shared/ui'
+import { MAX_CART_QUANTITY } from '../model/constants'
 import type { CartItem } from '../model/types'
 
 defineProps<{
