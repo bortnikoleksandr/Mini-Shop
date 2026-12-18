@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import Textarea from 'primevue/textarea'
 
 withDefaults(
   defineProps<{
@@ -24,26 +25,27 @@ const emit = defineEmits<{
 
 const textareaId = useId()
 
-function onInput(event: Event) {
-  const target = event.target as HTMLTextAreaElement
-  emit('update:modelValue', target.value)
+function onInput(value: string) {
+  emit('update:modelValue', value)
 }
 </script>
 
 <template>
   <div class="field">
     <label v-if="label" class="field__label" :for="textareaId">{{ label }}</label>
-    <textarea
+    <Textarea
       :id="textareaId"
       class="field__control"
       :class="{ 'field__control--invalid': error }"
-      :value="modelValue"
+      :model-value="modelValue"
+      :invalid="Boolean(error)"
+      :aria-describedby="error ? `${textareaId}-error` : undefined"
       :placeholder="placeholder"
       :rows="rows"
-      @input="onInput"
+      @update:model-value="onInput"
       @blur="emit('blur')"
-    ></textarea>
-    <p v-if="error" class="field__error">{{ error }}</p>
+    />
+    <p v-if="error" :id="`${textareaId}-error`" class="field__error">{{ error }}</p>
   </div>
 </template>
 

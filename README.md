@@ -54,6 +54,8 @@ npm run preview
 - `entities` - предметні сутності: product, category, cart, favorite, order
 - `shared` - HTTP-клієнт, конфігурація, composables, UI-kit
 
+UI-бібліотека: PrimeVue (режим `unstyled`). `BaseButton`, `BaseInput` та `BaseTextarea` у `shared/ui` обгортають компоненти PrimeVue, зберігаючи публічний API, власні SCSS/BEM-стилі та темізацію. Решта компонентів використовує власний UI-kit.
+
 Правила імпортів перевіряє ESLint: модуль імпортує тільки з нижчих шарів, сусідні слайси не імпортують один одного, зовнішній код використовує тільки `index.ts` слайсу.
 
 ## Server state і client state
