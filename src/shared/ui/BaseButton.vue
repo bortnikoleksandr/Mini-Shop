@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PrimeButton from 'primevue/button'
 import BaseSpinner from './BaseSpinner.vue'
 
 withDefaults(
@@ -28,16 +29,18 @@ function onClick(event: MouseEvent) {
 </script>
 
 <template>
-  <button
+  <PrimeButton
     class="button"
     :class="[`button--${variant}`, { 'button--block': block }]"
     :type="type"
     :disabled="disabled || loading"
+    :loading="loading"
+    :aria-busy="loading || undefined"
     @click="onClick"
   >
     <BaseSpinner v-if="loading" small />
     <slot />
-  </button>
+  </PrimeButton>
 </template>
 
 <style scoped lang="scss">

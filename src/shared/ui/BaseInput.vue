@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import InputText from 'primevue/inputtext'
 
 withDefaults(
   defineProps<{
@@ -24,26 +25,27 @@ const emit = defineEmits<{
 
 const inputId = useId()
 
-function onInput(event: Event) {
-  const target = event.target as HTMLInputElement
-  emit('update:modelValue', target.value)
+function onInput(value: string | undefined) {
+  emit('update:modelValue', value ?? '')
 }
 </script>
 
 <template>
   <div class="field">
     <label v-if="label" class="field__label" :for="inputId">{{ label }}</label>
-    <input
+    <InputText
       :id="inputId"
       class="field__control"
       :class="{ 'field__control--invalid': error }"
       :type="type"
-      :value="modelValue"
+      :model-value="modelValue"
+      :invalid="Boolean(error)"
+      :aria-describedby="error ? `${inputId}-error` : undefined"
       :placeholder="placeholder"
-      @input="onInput"
+      @update:model-value="onInput"
       @blur="emit('blur')"
     />
-    <p v-if="error" class="field__error">{{ error }}</p>
+    <p v-if="error" :id="`${inputId}-error`" class="field__error">{{ error }}</p>
   </div>
 </template>
 
